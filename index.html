@@ -1,0 +1,1276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QWELLA | Campus Food Ordering</title>
+
+<style>
+:root {
+  --green: #0b3d2b;
+  --orange: #ffa51b;
+  --cream: #f7f8f4;
+  --white: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--cream);
+  color: var(--green);
+}
+
+header {
+  background: var(--green);
+  color: white;
+  padding: 30px 8%;
+}
+
+.logo {
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+.logo span { color: var(--orange); }
+
+header p {
+  color: #dce8df;
+  font-style: italic;
+}
+
+.container {
+  max-width: 1250px;
+  margin: auto;
+  padding: 25px;
+}
+
+h2 { margin-top: 30px; }
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* REGISTRATION */
+.registration {
+  background: white;
+  border: 1px solid #e1e8e1;
+  border-radius: 20px;
+  padding: 25px;
+  margin: 15px 0 25px;
+  box-shadow: 0 5px 18px rgba(0,0,0,.05);
+}
+
+.registration h2 { margin-top: 0; }
+
+.registration-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.registration label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+.registration input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d6e0d8;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+.id-input-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.id-input-group input {
+  min-width: 0;
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.id-hyphen {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.id-hint {
+  color: #718077;
+  font-size: 11px;
+  margin-top: 7px;
+}
+
+.register-btn {
+  margin-top: 18px;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 25px;
+  background: var(--green);
+  color: white;
+  font-weight: bold;
+}
+
+.registered-message {
+  display: none;
+  background: #eaf5ed;
+  padding: 15px;
+  border-radius: 12px;
+  line-height: 1.7;
+}
+
+.registered-message.show { display: block; }
+
+/* MAIN LAYOUT */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 25px;
+  align-items: start;
+}
+
+.shop-area { min-width: 0; }
+
+.canteens {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.canteen-btn {
+  border: 1px solid #d6e0d8;
+  background: white;
+  padding: 12px 22px;
+  border-radius: 25px;
+  color: var(--green);
+  font-weight: bold;
+  transition: .3s ease;
+}
+
+.canteen-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 12px rgba(0,0,0,.08);
+}
+
+.canteen-btn.active {
+  background: var(--green);
+  color: white;
+}
+
+.canteen-notice {
+  color: #718077;
+  font-size: 13px;
+  margin: 12px 0;
+  line-height: 1.5;
+}
+
+/* FOOD MENU */
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+  margin: 20px 0 30px;
+  transition: opacity .3s ease, transform .3s ease;
+}
+
+.menu.fade-out {
+  opacity: 0;
+  transform: translateY(15px);
+}
+
+.menu.fade-in { animation: fadeInUp .4s ease both; }
+
+.menu-placeholder {
+  background: white;
+  border: 1px dashed #cbd8ce;
+  border-radius: 18px;
+  padding: 35px 20px;
+  text-align: center;
+  color: #718077;
+  line-height: 1.7;
+  grid-column: 1 / -1;
+}
+
+.food-card {
+  background: white;
+  border: 1px solid #e1e8e1;
+  border-radius: 22px;
+  padding: 25px 18px;
+  text-align: center;
+  box-shadow: 0 5px 18px rgba(0,0,0,.08);
+  transition: .3s ease;
+  animation: fadeInUp .5s ease both;
+}
+
+.food-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 25px rgba(11,61,43,.15);
+}
+
+.food-card .emoji {
+  font-size: 55px;
+  margin-bottom: 12px;
+}
+
+.food-card h3 { font-size: 17px; }
+
+.food-card p {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.food-card button {
+  width: 100%;
+  background: var(--orange);
+  color: var(--green);
+  border: none;
+  padding: 12px;
+  border-radius: 25px;
+  font-weight: bold;
+  transition: .25s ease;
+}
+
+.food-card button:hover {
+  background: #ffb833;
+  transform: scale(1.04);
+}
+
+.food-card button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* CART */
+.panel {
+  background: white;
+  border: 1px solid #e1e8e1;
+  border-radius: 22px;
+  padding: 25px;
+  margin-top: 15px;
+  box-shadow: 0 5px 18px rgba(0,0,0,.06);
+}
+
+.cart-canteen {
+  background: #eaf5ed;
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.cart-item button {
+  border: 1px solid #ddd;
+  background: #f4f6f2;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  font-size: 18px;
+  margin: 22px 0;
+}
+
+.cart-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.checkout {
+  flex: 1;
+  padding: 16px;
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.checkout:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.clear-cart {
+  padding: 12px 15px;
+  background: #f5e9e6;
+  color: #963c2d;
+  border: none;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+/* SIDE TICKET PANEL */
+.ticket-sidebar {
+  background: white;
+  border: 1px solid #e1e8e1;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 5px 18px rgba(0,0,0,.06);
+  position: sticky;
+  top: 20px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.sidebar-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.sidebar-heading h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.ticket-count {
+  background: var(--orange);
+  color: var(--green);
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.customer-summary {
+  background: #f1f5ef;
+  padding: 12px;
+  border-radius: 12px;
+  margin: 18px 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.ticket-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.order-ticket {
+  border: 1px solid #dfe7df;
+  border-radius: 15px;
+  padding: 15px;
+  animation: fadeInUp .4s ease both;
+}
+
+.ticket-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+}
+
+.ticket-number {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--green);
+}
+
+.ticket-status {
+  font-size: 11px;
+  font-weight: bold;
+  background: #fff0d2;
+  color: #805000;
+  padding: 6px 8px;
+  border-radius: 20px;
+}
+
+.ticket-status.ready {
+  background: #e0f3e5;
+  color: #176331;
+}
+
+.ticket-canteen {
+  background: #eaf5ed;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: bold;
+  padding: 9px 10px;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+
+.ticket-items {
+  font-size: 13px;
+  line-height: 1.8;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+  padding: 8px 0;
+}
+
+.ticket-total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  margin: 12px 0;
+}
+
+.ticket-wait {
+  color: #64746a;
+  font-size: 12px;
+}
+
+.ticket-update {
+  width: 100%;
+  border: none;
+  border-radius: 20px;
+  background: var(--green);
+  color: white;
+  padding: 10px;
+  margin-top: 12px;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.ticket-update:disabled {
+  background: #dce9df;
+  color: #27613d;
+  cursor: default;
+}
+
+.empty-tickets {
+  color: #819087;
+  font-size: 13px;
+  text-align: center;
+  padding: 25px 5px;
+  line-height: 1.6;
+}
+
+/* THANK YOU POPUP */
+.thankyou-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.7);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.thankyou-overlay.show { display: flex; }
+
+.thankyou-card {
+  background: white;
+  color: var(--green);
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 25px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0,0,0,.25);
+  animation: popupAppear .5s ease;
+}
+
+.thankyou-icon {
+  font-size: 65px;
+  margin-bottom: 15px;
+}
+
+.thankyou-card h1 {
+  font-size: 35px;
+  margin: 10px 0;
+}
+
+.thankyou-card h2 {
+  font-size: 20px;
+  margin: 15px 0;
+}
+
+.thankyou-card p {
+  color: #77877c;
+  line-height: 1.6;
+}
+
+.thankyou-card button {
+  background: var(--orange);
+  color: var(--green);
+  border: none;
+  border-radius: 25px;
+  padding: 14px 25px;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+/* ANIMATIONS */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popupAppear {
+  from { opacity: 0; transform: translateY(30px) scale(.85); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 850px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .ticket-sidebar {
+    position: static;
+    max-height: none;
+  }
+}
+
+@media (max-width: 600px) {
+  header { padding: 25px 6%; }
+  .container { padding: 18px; }
+
+  .registration-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .menu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .food-card { padding: 18px 12px; }
+  .food-card .emoji { font-size: 43px; }
+  .food-card h3 { font-size: 15px; }
+}
+
+@media (max-width: 380px) {
+  .menu { grid-template-columns: 1fr; }
+  .id-input-group { gap: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">QWELLA<span>.</span></div>
+  <p>Less Time Standing. More Time For What Matters.</p>
+  <h2>Hungry? Skip The Line.</h2>
+  <p>Order From Your Campus Canteen.</p>
+</header>
+
+<main class="container">
+
+  <!-- CUSTOMER REGISTRATION -->
+  <section class="registration">
+    <div id="registrationForm">
+      <h2>Customer Registration</h2>
+      <p>Please Enter Your Details Before Ordering.</p>
+
+      <div class="registration-fields">
+        <div>
+          <label for="customerName">Full Name</label>
+          <input
+            type="text"
+            id="customerName"
+            placeholder="Enter Your Full Name"
+            autocomplete="name"
+          >
+        </div>
+
+        <div>
+          <label>Student ID Number</label>
+
+          <div class="id-input-group">
+            <input
+              type="text"
+              id="studentIdPart1"
+              placeholder="241"
+              maxlength="3"
+              inputmode="numeric"
+              pattern="[0-9]{3}"
+              aria-label="First three digits of Student ID"
+              autocomplete="off"
+            >
+
+            <span class="id-hyphen">-</span>
+
+            <input
+              type="text"
+              id="studentIdPart2"
+              placeholder="12345"
+              maxlength="5"
+              inputmode="numeric"
+              pattern="[0-9]{5}"
+              aria-label="Last five digits of Student ID"
+              autocomplete="off"
+            >
+          </div>
+
+          <div class="id-hint">Enter 3 Digits - 5 Digits. Numbers Only.</div>
+        </div>
+      </div>
+
+      <button class="register-btn" id="registerButton">
+        Start Ordering
+      </button>
+
+      <p id="registrationError" style="color:#b3261e;font-size:13px;"></p>
+    </div>
+
+    <div class="registered-message" id="registeredMessage">
+      <strong>Welcome, <span id="registeredName"></span>!</strong>
+      <br>
+      Your Registration Is Complete. You Can Now Start Ordering.
+    </div>
+  </section>
+
+  <div class="workspace">
+
+    <!-- SHOPPING AREA -->
+    <section class="shop-area">
+
+      <h2>Choose A Canteen</h2>
+      <div class="canteens" id="canteens"></div>
+      <div class="canteen-notice" id="canteenNotice">
+        Please Select A Canteen First To View Its Food Menu.
+      </div>
+
+      <h2>Food Menu</h2>
+      <div class="menu" id="menu">
+        <div class="menu-placeholder">
+          🥗
+          <br>
+          Select A Canteen Above To Explore Its Menu.
+        </div>
+      </div>
+
+      <h2>Your Cart</h2>
+      <div class="panel">
+        <div id="cart">Your Cart Is Empty</div>
+
+        <div class="total">
+          <span>Total</span>
+          <span id="total">₱0.00</span>
+        </div>
+
+        <div class="cart-actions">
+          <button class="checkout" id="checkout" disabled>
+            Place Order & Get Queue Number
+          </button>
+
+          <button class="clear-cart" id="clearCart" style="display:none;">
+            Clear Cart
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- CUSTOMER TICKET SIDEBAR -->
+    <aside class="ticket-sidebar">
+
+      <div class="sidebar-heading">
+        <h2>My Tickets</h2>
+        <span class="ticket-count" id="ticketCount">0 Tickets</span>
+      </div>
+
+      <div class="customer-summary" id="customerSummary">
+        Register First To Start Ordering.
+      </div>
+
+      <div class="ticket-list" id="ticketList">
+        <div class="empty-tickets">
+          Your Order Tickets Will Appear Here.
+          <br>
+          Place Your First Order To Get Started!
+        </div>
+      </div>
+
+    </aside>
+
+  </div>
+</main>
+
+<!-- THANK YOU POPUP -->
+<div class="thankyou-overlay" id="thankyouPopup">
+  <div class="thankyou-card">
+    <div class="thankyou-icon">💚</div>
+    <h1>Thank You!</h1>
+    <h2>Thank You For Trusting QWELLA!</h2>
+    <p>
+      We Appreciate Your Orders.
+      Enjoy Your Meal!
+    </p>
+    <button id="resetWebsite">
+      Click Anywhere To Continue
+    </button>
+  </div>
+</div>
+
+<script>
+
+// FOOD MENU
+const menuData = {
+  "Taekoyakin": [
+    { name: "Cheese Burger", price: 45, emoji: "🍔" },
+    { name: "Milk Tea", price: 55, emoji: "🧋" },
+    { name: "Cheese Takoyakin", price: 50, emoji: "🐙" },
+    { name: "Chocolate Milk Tea", price: 60, emoji: "🍫" }
+  ],
+
+  "BBC": [
+    { name: "Chicken Rice Meal", price: 75, emoji: "🍗" },
+    { name: "Pancit", price: 45, emoji: "🍜" }
+  ],
+
+  "Kinaadman": [
+    { name: "Pork Chop", price: 70, emoji: "🍛" },
+    { name: "Cheese Burger", price: 55, emoji: "🍔" }
+  ]
+};
+
+// WEBSITE VARIABLES
+let selectedCanteen = null;
+let cart = {};
+let queueCounter = 12;
+
+let customer = null;
+let tickets = [];
+let thankYouShown = false;
+
+// HTML ELEMENTS
+const canteensElement = document.getElementById("canteens");
+const menuElement = document.getElementById("menu");
+const cartElement = document.getElementById("cart");
+
+// STUDENT ID INPUT RESTRICTIONS
+const studentIdPart1 = document.getElementById("studentIdPart1");
+const studentIdPart2 = document.getElementById("studentIdPart2");
+
+// Allow numbers only
+function restrictToNumbers(input) {
+  input.addEventListener("input", function() {
+    this.value = this.value.replace(/\D/g, "");
+  });
+}
+
+restrictToNumbers(studentIdPart1);
+restrictToNumbers(studentIdPart2);
+
+// Automatically move to the second box after 3 digits
+studentIdPart1.addEventListener("input", function() {
+  if (this.value.length === 3) {
+    studentIdPart2.focus();
+  }
+});
+
+// Move back to the first box when backspace is pressed on an empty second box
+studentIdPart2.addEventListener("keydown", function(event) {
+  if (event.key === "Backspace" && this.value.length === 0) {
+    studentIdPart1.focus();
+  }
+});
+
+// CUSTOMER REGISTRATION
+document.getElementById("registerButton").onclick = function() {
+
+  const name = document.getElementById("customerName").value.trim();
+  const firstPart = studentIdPart1.value.trim();
+  const secondPart = studentIdPart2.value.trim();
+  const error = document.getElementById("registrationError");
+
+  if (!name) {
+    error.textContent = "Please Enter Your Full Name.";
+    return;
+  }
+
+  if (!/^\d{3}$/.test(firstPart)) {
+    error.textContent = "The First Student ID Box Must Contain Exactly 3 Digits.";
+    studentIdPart1.focus();
+    return;
+  }
+
+  if (!/^\d{5}$/.test(secondPart)) {
+    error.textContent = "The Second Student ID Box Must Contain Exactly 5 Digits.";
+    studentIdPart2.focus();
+    return;
+  }
+
+  const studentId = firstPart + "-" + secondPart;
+
+  customer = {
+    name: name,
+    studentId: studentId
+  };
+
+  document.getElementById("registeredName").textContent = name;
+  document.getElementById("registrationForm").style.display = "none";
+  document.getElementById("registeredMessage").classList.add("show");
+
+  document.getElementById("customerSummary").innerHTML =
+    "<strong>" + escapeHTML(name) + "</strong><br>" +
+    "Student ID: " + escapeHTML(studentId) +
+    "<br>Customer Session Active";
+
+  displayMenu();
+  updateCheckoutButton();
+};
+
+// BASIC HTML ESCAPING FOR CUSTOMER INPUT
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, function(character) {
+    const replacements = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    };
+
+    return replacements[character];
+  });
+}
+
+// DISPLAY CANTEENS
+function displayCanteens() {
+  canteensElement.innerHTML = "";
+
+  Object.keys(menuData).forEach(canteen => {
+    const button = document.createElement("button");
+
+    button.textContent = canteen;
+    button.className = "canteen-btn";
+
+    if (canteen === selectedCanteen) {
+      button.classList.add("active");
+    }
+
+    button.onclick = function() {
+
+      // Prevent switching canteens while the cart has items
+      if (
+        Object.keys(cart).length > 0 &&
+        canteen !== selectedCanteen
+      ) {
+        alert(
+          "Your Cart Contains Items From " + selectedCanteen +
+          ". Please Check Out Or Clear Your Cart Before Switching Canteens."
+        );
+        return;
+      }
+
+      selectedCanteen = canteen;
+
+      document.getElementById("canteenNotice").textContent =
+        "You Are Currently Viewing " + canteen + "'s Menu.";
+
+      displayCanteens();
+      displayMenu();
+    };
+
+    canteensElement.appendChild(button);
+  });
+}
+
+// DISPLAY FOOD MENU
+function displayMenu() {
+
+  if (!selectedCanteen) {
+    menuElement.innerHTML = `
+      <div class="menu-placeholder">
+        🥗
+        <br>
+        Select A Canteen Above To Explore Its Menu.
+      </div>
+    `;
+    return;
+  }
+
+  menuElement.classList.add("fade-out");
+
+  setTimeout(function() {
+    menuElement.innerHTML = "";
+
+    const foods = menuData[selectedCanteen];
+
+    foods.forEach((food, index) => {
+      const card = document.createElement("div");
+      card.className = "food-card";
+      card.style.animationDelay = (index * .08) + "s";
+
+      card.innerHTML = `
+        <div class="emoji">${food.emoji}</div>
+        <h3>${escapeHTML(food.name)}</h3>
+        <p>₱${food.price.toFixed(2)}</p>
+        <button ${!customer ? "disabled" : ""}>
+          ${customer ? "Add To Cart" : "Register To Order"}
+        </button>
+      `;
+
+      card.querySelector("button").onclick = function() {
+        if (customer) addToCart(food);
+      };
+
+      menuElement.appendChild(card);
+    });
+
+    menuElement.classList.remove("fade-out");
+    menuElement.classList.remove("fade-in");
+
+    void menuElement.offsetWidth;
+    menuElement.classList.add("fade-in");
+
+  }, 200);
+}
+
+// ADD FOOD TO CART
+function addToCart(food) {
+  if (!customer || !selectedCanteen) return;
+
+  const key = selectedCanteen + "-" + food.name;
+
+  if (!cart[key]) {
+    cart[key] = {
+      ...food,
+      canteen: selectedCanteen,
+      quantity: 0
+    };
+  }
+
+  cart[key].quantity++;
+
+  displayCart();
+}
+
+// DISPLAY CART
+function displayCart() {
+  cartElement.innerHTML = "";
+
+  let total = 0;
+
+  const cartItems = Object.keys(cart);
+
+  if (cartItems.length > 0) {
+    const cartCanteen = cart[cartItems[0]].canteen;
+
+    const canteenLabel = document.createElement("div");
+    canteenLabel.className = "cart-canteen";
+    canteenLabel.textContent = "Ordering From: " + cartCanteen;
+
+    cartElement.appendChild(canteenLabel);
+  }
+
+  cartItems.forEach(key => {
+    const item = cart[key];
+
+    total += item.price * item.quantity;
+
+    const row = document.createElement("div");
+    row.className = "cart-item";
+
+    row.innerHTML = `
+      <span>${escapeHTML(item.name)} × ${item.quantity}</span>
+      <span>₱${(item.price * item.quantity).toFixed(2)}</span>
+      <span>
+        <button class="minus">−</button>
+        <button class="plus">+</button>
+      </span>
+    `;
+
+    row.querySelector(".minus").onclick = function() {
+      item.quantity--;
+
+      if (item.quantity <= 0) {
+        delete cart[key];
+      }
+
+      displayCart();
+    };
+
+    row.querySelector(".plus").onclick = function() {
+      item.quantity++;
+      displayCart();
+    };
+
+    cartElement.appendChild(row);
+  });
+
+  if (cartItems.length === 0) {
+    cartElement.textContent = "Your Cart Is Empty";
+  }
+
+  document.getElementById("total").textContent =
+    "₱" + total.toFixed(2);
+
+  document.getElementById("clearCart").style.display =
+    cartItems.length > 0 ? "block" : "none";
+
+  updateCheckoutButton();
+}
+
+// CLEAR CART
+document.getElementById("clearCart").onclick = function() {
+  if (Object.keys(cart).length === 0) return;
+
+  const confirmed = confirm("Are You Sure You Want To Clear Your Cart?");
+
+  if (!confirmed) return;
+
+  cart = {};
+  displayCart();
+};
+
+// ENABLE CHECKOUT ONLY WHEN REGISTERED, CANTEEN SELECTED, AND CART HAS ITEMS
+function updateCheckoutButton() {
+  document.getElementById("checkout").disabled =
+    !customer ||
+    !selectedCanteen ||
+    Object.keys(cart).length === 0;
+}
+
+// CHECKOUT: CREATE A SEPARATE TICKET FOR THE SELECTED CANTEEN
+document.getElementById("checkout").onclick = function() {
+  if (
+    !customer ||
+    !selectedCanteen ||
+    Object.keys(cart).length === 0
+  ) return;
+
+  // Confirm that all cart items belong to the selected canteen
+  const cartItems = Object.values(cart);
+
+  const wrongCanteen = cartItems.some(item =>
+    item.canteen !== selectedCanteen
+  );
+
+  if (wrongCanteen) {
+    alert("Please Make Sure Your Cart Contains Items From Only One Canteen.");
+    return;
+  }
+
+  queueCounter++;
+
+  const ordersAhead = Math.floor(Math.random() * 4) + 1;
+
+  const orderItems = cartItems.map(item => ({
+    name: item.name,
+    price: item.price,
+    quantity: item.quantity
+  }));
+
+  const orderTotal = orderItems.reduce((sum, item) => {
+    return sum + item.price * item.quantity;
+  }, 0);
+
+  const ticket = {
+    id: queueCounter,
+    number: "#" + String(queueCounter).padStart(3, "0"),
+    canteen: selectedCanteen,
+    items: orderItems,
+    total: orderTotal,
+    ahead: ordersAhead,
+    wait: ordersAhead * 5 + 5,
+    stage: 0
+  };
+
+  tickets.push(ticket);
+
+  // Empty cart after successful checkout
+  cart = {};
+
+  displayCart();
+  displayTickets();
+
+  // Bring the customer to their new ticket
+  document.querySelector(".ticket-sidebar").scrollIntoView({
+    behavior: "smooth",
+    block: "nearest"
+  });
+};
+
+// DISPLAY ALL TICKETS
+function displayTickets() {
+  const ticketList = document.getElementById("ticketList");
+
+  document.getElementById("ticketCount").textContent =
+    tickets.length + (tickets.length === 1 ? " Ticket" : " Tickets");
+
+  if (tickets.length === 0) {
+    ticketList.innerHTML = `
+      <div class="empty-tickets">
+        Your Order Tickets Will Appear Here.
+        <br>
+        Place Your First Order To Get Started!
+      </div>
+    `;
+    return;
+  }
+
+  ticketList.innerHTML = "";
+
+  tickets.forEach(ticket => {
+    const statuses = [
+      "Order Queued",
+      "Preparing Your Order",
+      "Order Ready!"
+    ];
+
+    const isReady = ticket.stage === 2;
+
+    const card = document.createElement("div");
+    card.className = "order-ticket";
+
+    const itemsHTML = ticket.items.map(item => `
+      <div>${escapeHTML(item.name)} × ${item.quantity}</div>
+    `).join("");
+
+    card.innerHTML = `
+      <div class="ticket-top">
+        <span class="ticket-number">${ticket.number}</span>
+        <span class="ticket-status ${isReady ? "ready" : ""}">
+          ${statuses[ticket.stage]}
+        </span>
+      </div>
+
+      <div class="ticket-canteen">
+        CANTEEN: ${escapeHTML(ticket.canteen)}
+      </div>
+
+      <div class="ticket-items">
+        ${itemsHTML}
+      </div>
+
+      <div class="ticket-total">
+        <span>Total</span>
+        <span>₱${ticket.total.toFixed(2)}</span>
+      </div>
+
+      <div class="ticket-wait">
+        Estimated Wait: ${isReady ? "0" : ticket.wait} Min
+        <br>
+        Orders Ahead: ${isReady ? "0" : Math.max(0, ticket.ahead - ticket.stage)}
+      </div>
+
+      <button class="ticket-update" ${isReady ? "disabled" : ""}>
+        ${isReady ? "Order Completed ✓" : "Demo: Update Status"}
+      </button>
+    `;
+
+    card.querySelector(".ticket-update").onclick = function() {
+      updateTicketStatus(ticket.id);
+    };
+
+    ticketList.appendChild(card);
+  });
+}
+
+// UPDATE ONE TICKET AT A TIME
+function updateTicketStatus(ticketId) {
+  const ticket = tickets.find(item => item.id === ticketId);
+
+  if (!ticket || ticket.stage >= 2) return;
+
+  ticket.stage++;
+
+  displayTickets();
+
+  // Check whether every ticket is ready
+  checkAllTicketsCompleted();
+}
+
+// SHOW THANK YOU ONLY WHEN ALL TICKETS ARE READY
+function checkAllTicketsCompleted() {
+  if (
+    tickets.length > 0 &&
+    tickets.every(ticket => ticket.stage === 2) &&
+    !thankYouShown
+  ) {
+    thankYouShown = true;
+
+    setTimeout(function() {
+      document.getElementById("thankyouPopup").classList.add("show");
+    }, 700);
+  }
+}
+
+// RESET THE WHOLE CUSTOMER SESSION
+function resetWebsite() {
+  document.getElementById("thankyouPopup").classList.remove("show");
+
+  // Clear customer information
+  customer = null;
+
+  document.getElementById("customerName").value = "";
+  studentIdPart1.value = "";
+  studentIdPart2.value = "";
+
+  document.getElementById("registrationForm").style.display = "block";
+  document.getElementById("registeredMessage").classList.remove("show");
+  document.getElementById("registrationError").textContent = "";
+
+  // Reset ordering information
+  selectedCanteen = null;
+  cart = {};
+  tickets = [];
+  queueCounter = 12;
+  thankYouShown = false;
+
+  // Refresh the website
+  document.getElementById("customerSummary").textContent =
+    "Register First To Start Ordering.";
+
+  document.getElementById("canteenNotice").textContent =
+    "Please Select A Canteen First To View Its Food Menu.";
+
+  displayCanteens();
+  displayMenu();
+  displayCart();
+  displayTickets();
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+// CLICK ANYWHERE ON THE THANK YOU SCREEN TO RESET
+document.getElementById("thankyouPopup").onclick = resetWebsite;
+
+// START WEBSITE
+displayCanteens();
+displayMenu();
+displayCart();
+displayTickets();
+
+</script>
+
+</body>
+</html>
